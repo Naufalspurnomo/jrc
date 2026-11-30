@@ -118,7 +118,11 @@ describe('participant registration account policy', () => {
     expect(transaction.registration.create).toHaveBeenCalledOnce();
     expect(prisma.$transaction).toHaveBeenCalledWith(
       expect.any(Function),
-      { isolationLevel: Prisma.TransactionIsolationLevel.Serializable },
+      {
+        isolationLevel: Prisma.TransactionIsolationLevel.Serializable,
+        maxWait: 5_000,
+        timeout: 15_000,
+      },
     );
   });
 
